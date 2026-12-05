@@ -1,0 +1,18 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html { scroll-behavior: smooth; background: #07090D; }
+body { @apply bg-surface text-ink font-body antialiased; }
+:focus-visible { outline: 2px solid #6EA8FF; outline-offset: 3px; }
+::selection { background: #C8FF4D; color: #07090D; }
+@layer components {
+  .display { @apply font-headline text-[44px] font-semibold leading-[0.98] tracking-[-0.045em] md:text-[72px] md:leading-[0.95] xl:text-[96px]; }
+  .headline { @apply font-headline text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] md:text-[48px]; }
+  .label { @apply text-xs font-semibold uppercase tracking-[0.12em] text-outline; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-transform duration-150 ease-state hover:scale-[1.02] active:scale-[0.98]; }
+  .btn-primary { @apply btn bg-primary text-on-primary-container; }
+  .btn-ghost { @apply btn border border-line bg-surface-low text-ink hover:border-primary hover:text-primary; }
+  .chip { @apply rounded-sm border border-line bg-surface-low px-3 py-1.5 text-xs font-medium text-sand; }
+  .wrap { @apply mx-auto max-w-[1440px] px-5 md:px-10 xl:px-16; }
+  .chapter { @apply border-b border-line py-24 md:py-36; }
+  .stage { @apply overflow-hidden rounded-sm border border-line bg-background; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
