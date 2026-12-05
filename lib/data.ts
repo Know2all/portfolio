@@ -39,4 +39,4 @@ export const LIFE = [
   { k: "Experimental Builds", t: "Creative Tinkering", b: "Prototyping agent workflows, micro-interactions, and new developer tools purely out of curiosity." },
 ];
 // TODO(owner): replace with real values. The Stitch design marks these as placeholders.
-export const CONTACT = { email: "anwar.mydheen@example.com", github: "#", linkedin: "#", resume: "#" };
+export const CONTACT = { email: "anwarmydheen.k@gmail.com", github: "https://github.com/Know2all", linkedin: "https://www.linkedin.com/in/anwar-mydheen-k-b8334426a/", resume: "#" };
