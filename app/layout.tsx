@@ -6,6 +6,10 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["40
 export const metadata: Metadata = {
   title: "Anwar Mydheen K. — Creative Developer",
   description: "Full-stack engineer and AI product developer creating intelligent digital systems.",
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+  },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en" className={`${space.variable} ${inter.variable}`}><body>{children}</body></html>;

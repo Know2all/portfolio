@@ -1,0 +1,12 @@
+{
+  "name": "fullstack-engineering-team",
+  "displayName": "Full-Stack Next.js Engineering Team",
+  "version": "1.0.0",
+  "description": "Workspace engineering team plugin with Frontend, Next.js Backend, System Architect, QA, and Bug Inspector agents, paired with production engineering skills and rules.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Design and build a new Next.js App Router feature with backend API, frontend UI, and QA verification",
+    "Inspect and root-cause debug a UI, hydration, Three.js, or API bug in the workspace",
+    "Run a system design, performance, and QA readiness audit across the application"
+  ]
+}

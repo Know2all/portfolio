@@ -1,16 +1,34 @@
 "use client";
 import { useState } from "react";
 import { PROJECTS } from "@/lib/data";
+import { isExternalHttpUrl, type ProjectItem } from "@/lib/portfolio-schema";
 
-export default function Workshop() {
+export default function Workshop({
+  projects = PROJECTS,
+}: {
+  projects?: readonly ProjectItem[];
+}) {
   const [active, setActive] = useState(0);
-  const project = PROJECTS[active];
+
+  if (projects.length === 0) {
+    return null;
+  }
+
+  const safeActive = Math.min(active, Math.max(0, projects.length - 1));
+  const project = projects[safeActive];
+  if (!project) {
+    return null;
+  }
+
   const layers = [
     ["01", "Interface", project.stack[0] ?? "Product UI"],
     ["02", "Application", project.stack[1] ?? "Domain logic"],
     ["03", "Data", project.stack[2] ?? "Persistent state"],
     ["04", "Intelligence", project.stack[3] ?? "Automation"],
   ];
+
+  const hasLiveUrl = Boolean(project.liveUrl && isExternalHttpUrl(project.liveUrl));
+  const hasRepoUrl = Boolean(project.repoUrl && isExternalHttpUrl(project.repoUrl));
 
   return (
     <section id="workshop" className="chapter bg-background">
@@ -28,29 +46,29 @@ export default function Workshop() {
 
         <div className="mt-16 border-y border-line lg:grid lg:grid-cols-[320px_1fr]">
           <nav aria-label="Selected projects" className="border-b border-line lg:border-b-0 lg:border-r">
-            {PROJECTS.map((item, index) => (
+            {projects.map((item, index) => (
               <button
-                key={item.name}
+                key={item.id ?? `${item.name}-${index}`}
                 type="button"
-                aria-pressed={active === index}
+                aria-pressed={safeActive === index}
                 onClick={() => setActive(index)}
                 className={`group flex w-full items-center gap-4 border-b border-line px-5 py-5 text-left transition-colors last:border-b-0 ${
-                  active === index ? "bg-primary text-on-primary-container" : "hover:bg-surface-low"
+                  safeActive === index ? "bg-primary text-on-primary-container" : "hover:bg-surface-low"
                 }`}
               >
-                <span className={`font-mono text-xs ${active === index ? "text-on-primary-container/60" : "text-outline"}`}>
+                <span className={`font-mono text-xs ${safeActive === index ? "text-on-primary-container/60" : "text-outline"}`}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span>
                   <strong className="block font-headline text-lg font-semibold">{item.name}</strong>
-                  <small className={`mt-1 block text-xs ${active === index ? "text-on-primary-container/70" : "text-outline"}`}>{item.category}</small>
+                  <small className={`mt-1 block text-xs ${safeActive === index ? "text-on-primary-container/70" : "text-outline"}`}>{item.category}</small>
                 </span>
                 <span className="ml-auto transition-transform group-hover:translate-x-1">→</span>
               </button>
             ))}
           </nav>
 
-          <div key={project.name} className="grid min-h-[680px] animate-[fadeIn_.45s_ease-out] lg:grid-cols-12">
+          <div key={project.id ?? project.name} className="grid min-h-[680px] animate-[fadeIn_.45s_ease-out] lg:grid-cols-12">
             <div className="border-b border-line p-6 md:p-10 lg:col-span-7 lg:border-b-0 lg:border-r">
               <div className="flex items-center justify-between gap-4">
                 <p className="label text-secondary">System inspection</p>
@@ -91,16 +109,42 @@ export default function Workshop() {
                   "Purpose-built product architecture",
                   "Responsive operational interface",
                   "Maintainable domain boundaries",
-                ]).map((feature) => (
-                  <li key={feature} className="flex gap-3"><span className="text-primary">↳</span>{feature}</li>
+                ]).map((feature, idx) => (
+                  <li key={`${feature}-${idx}`} className="flex gap-3"><span className="text-primary">↳</span>{feature}</li>
                 ))}
               </ul>
 
               <div className="mt-9 flex flex-wrap gap-2">
-                {project.stack.map((item) => <span key={item} className="chip">{item}</span>)}
+                {project.stack.map((item, idx) => <span key={`${item}-${idx}`} className="chip">{item}</span>)}
               </div>
 
-              <a href="#contact" className="btn-primary mt-auto self-start">Discuss this system ↗</a>
+              {hasLiveUrl || hasRepoUrl ? (
+                <div className="mt-auto flex flex-wrap items-center gap-3 pt-8">
+                  <a href="#contact" className="btn-primary">Discuss this system ↗</a>
+                  {hasLiveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-ghost"
+                    >
+                      Live site ↗
+                    </a>
+                  )}
+                  {hasRepoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-ghost"
+                    >
+                      Source ↗
+                    </a>
+                  )}
+                </div>
+              ) : (
+                <a href="#contact" className="btn-primary mt-auto self-start">Discuss this system ↗</a>
+              )}
             </aside>
           </div>
         </div>

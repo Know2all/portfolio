@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model PortfolioMeta {
+  key   String @id
+  value String
+
+  @@map("portfolio_meta")
+}
+
+model Project {
+  id           String @id
+  sortOrder    Int    @map("sort_order")
+  name         String @unique
+  category     String
+  problem      String
+  featuresJson String @map("features_json")
+  stackJson    String @map("stack_json")
+  video        String @default("")
+  liveUrl      String @default("") @map("live_url")
+  repoUrl      String @default("") @map("repo_url")
+  updatedAt    String @map("updated_at")
+
+  @@map("projects")
+}
+
+model ContactInfo {
+  id        Int    @id @default(1)
+  email     String
+  phone     String @default("")
+  github    String @default("")
+  linkedin  String @default("")
+  resume    String @default("")
+  updatedAt String @map("updated_at")
+
+  @@map("contact_info")
+}
+
+model SocialLink {
+  id        Int    @id @default(autoincrement())
+  sortOrder Int    @map("sort_order")
+  label     String
+  url       String
+
+  @@map("social_links")
+}

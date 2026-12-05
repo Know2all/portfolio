@@ -1,9 +1,9 @@
 // Content is taken only from the approved Stitch design. Nothing here is invented.
 export const VIDEOS = {
-  hero: "https://storage.googleapis.com/crackershunt/public/hero_home_landing.mp4",
-  skills: "https://storage.googleapis.com/crackershunt/public/skills_layout.mp4",
-  contact: "https://storage.googleapis.com/crackershunt/public/contact_layout.mp4",
-  skills_mobile: "https://storage.googleapis.com/crackershunt/public/skills_layout_mobile.mp4"
+  hero: "https://storage.googleapis.com/crackershunt/public/hero_home_landing_gwr_video_mvp.mp4",
+  skills: "https://storage.googleapis.com/crackershunt/public/skills_layout_gwr_video_mvp.mp4",
+  contact: "https://storage.googleapis.com/crackershunt/public/contact_layout_gwr_video_mvp.mp4",
+  skills_mobile: "https://storage.googleapis.com/crackershunt/public/skills_layout_mobile_gwr_video_mvp.mp4"
 };
 export const PROJECTS = [
   {
@@ -39,4 +39,4 @@ export const LIFE = [
   { k: "Experimental Builds", t: "Creative Tinkering", b: "Prototyping agent workflows, micro-interactions, and new developer tools purely out of curiosity." },
 ];
 // TODO(owner): replace with real values. The Stitch design marks these as placeholders.
-export const CONTACT = { email: "anwarmydheen.k@gmail.com", github: "https://github.com/Know2all", linkedin: "https://www.linkedin.com/in/anwar-mydheen-k-b8334426a/", resume: "#" };
+export const CONTACT = { email: "anwarmydheen.k@gmail.com", phone: "+91 8637413971", github: "https://github.com/Know2all", linkedin: "https://www.linkedin.com/in/anwar-mydheen-k-b8334426a/", resume: "#" };

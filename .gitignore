@@ -1,3 +1,6 @@
 .next/
 .stitch/
 node_modules/
+.env
+.env*.local
+data/
