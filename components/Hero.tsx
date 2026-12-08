@@ -22,7 +22,7 @@ export default function Hero() {
               <p className="label mb-3 text-secondary md:mb-6">Creative developer · Full-stack · AI systems</p>
               <h1 className="display text-balance">
                 Building intelligent
-                <span className="block text-primary">digital systems.</span>
+                <span className="block text-primary">systems.</span>
               </h1>
             </div>
             <div>
